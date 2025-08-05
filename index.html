@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeScripts - Criador de Animações Anime.js</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-play-circle"></i>
+                    <h1>AnimeScripts</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <i class="fas fa-undo"></i>
+                        Reset
+                    </button>
+                    <button class="btn btn-secondary" id="fullscreenBtn">
+                        <i class="fas fa-expand"></i>
+                        Fullscreen
+                    </button>
+                    <button class="btn btn-secondary" id="downloadBtn">
+                        <i class="fas fa-download"></i>
+                        Download JSON
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Controles de Animação</h2>
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+                <div class="controls-container">
+                    <div class="control-section">
+                        <div class="section-header" data-section="transforms">
+                            <h3>
+                                <i class="fas fa-arrows-alt"></i>
+                                Transformações
+                            </h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="section-content" id="transforms">
+                            <div class="control-group">
+                                <label>Translate X</label>
+                                <div class="input-group">
+                                    <input type="range" id="translateX" min="-500" max="500" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="translateX">
+                                    <span class="unit">px</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Translate Y</label>
+                                <div class="input-group">
+                                    <input type="range" id="translateY" min="-500" max="500" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="translateY">
+                                    <span class="unit">px</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Translate Z</label>
+                                <div class="input-group">
+                                    <input type="range" id="translateZ" min="-500" max="500" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="translateZ">
+                                    <span class="unit">px</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Scale X</label>
+                                <div class="input-group">
+                                    <input type="range" id="scaleX" min="0" max="3" step="0.1" value="1" class="slider">
+                                    <input type="number" class="number-input" value="1" step="0.1" data-target="scaleX">
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Scale Y</label>
+                                <div class="input-group">
+                                    <input type="range" id="scaleY" min="0" max="3" step="0.1" value="1" class="slider">
+                                    <input type="number" class="number-input" value="1" step="0.1" data-target="scaleY">
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Rotate X</label>
+                                <div class="input-group">
+                                    <input type="range" id="rotateX" min="0" max="360" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="rotateX">
+                                    <span class="unit">deg</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Rotate Y</label>
+                                <div class="input-group">
+                                    <input type="range" id="rotateY" min="0" max="360" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="rotateY">
+                                    <span class="unit">deg</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Rotate Z</label>
+                                <div class="input-group">
+                                    <input type="range" id="rotateZ" min="0" max="360" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="rotateZ">
+                                    <span class="unit">deg</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Skew X</label>
+                                <div class="input-group">
+                                    <input type="range" id="skewX" min="-45" max="45" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="skewX">
+                                    <span class="unit">deg</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Skew Y</label>
+                                <div class="input-group">
+                                    <input type="range" id="skewY" min="-45" max="45" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="skewY">
+                                    <span class="unit">deg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <div class="section-header" data-section="visual">
+                            <h3>
+                                <i class="fas fa-palette"></i>
+                                Propriedades Visuais
+                            </h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="section-content" id="visual">
+                            <div class="control-group">
+                                <label>Opacidade</label>
+                                <div class="input-group">
+                                    <input type="range" id="opacity" min="0" max="1" step="0.1" value="1" class="slider">
+                                    <input type="number" class="number-input" value="1" step="0.1" data-target="opacity">
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Cor de Fundo</label>
+                                <div class="input-group">
+                                    <input type="color" id="backgroundColor" value="#00d4ff" class="color-input">
+                                    <input type="text" class="text-input" value="#00d4ff" data-target="backgroundColor">
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Cor do Texto</label>
+                                <div class="input-group">
+                                    <input type="color" id="color" value="#ffffff" class="color-input">
+                                    <input type="text" class="text-input" value="#ffffff" data-target="color">
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Cor da Borda</label>
+                                <div class="input-group">
+                                    <input type="color" id="borderColor" value="#39ff14" class="color-input">
+                                    <input type="text" class="text-input" value="#39ff14" data-target="borderColor">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <div class="section-header" data-section="timing">
+                            <h3>
+                                <i class="fas fa-clock"></i>
+                                Timing & Controle
+                            </h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="section-content" id="timing">
+                            <div class="control-group">
+                                <label>Duração</label>
+                                <div class="input-group">
+                                    <input type="range" id="duration" min="100" max="5000" value="1000" class="slider">
+                                    <input type="number" class="number-input" value="1000" data-target="duration">
+                                    <span class="unit">ms</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Delay</label>
+                                <div class="input-group">
+                                    <input type="range" id="delay" min="0" max="3000" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="delay">
+                                    <span class="unit">ms</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>End Delay</label>
+                                <div class="input-group">
+                                    <input type="range" id="endDelay" min="0" max="3000" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="endDelay">
+                                    <span class="unit">ms</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Repetições</label>
+                                <div class="input-group">
+                                    <input type="number" id="loop" min="1" max="100" value="1" class="number-input">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="infiniteLoop">
+                                        Infinito
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>Direção</label>
+                                <select id="direction" class="select-input">
+                                    <option value="normal">Normal</option>
+                                    <option value="reverse">Reverse</option>
+                                    <option value="alternate">Alternate</option>
+                                    <option value="alternate-reverse">Alternate Reverse</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <div class="section-header" data-section="easing">
+                            <h3>
+                                <i class="fas fa-chart-line"></i>
+                                Easing
+                            </h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="section-content" id="easing">
+                            <div class="control-group">
+                                <label>Tipo de Easing</label>
+                                <select id="easing" class="select-input">
+                                    <option value="linear">Linear</option>
+                                    <option value="easeInQuad">Ease In Quad</option>
+                                    <option value="easeOutQuad">Ease Out Quad</option>
+                                    <option value="easeInOutQuad">Ease In Out Quad</option>
+                                    <option value="easeInCubic">Ease In Cubic</option>
+                                    <option value="easeOutCubic">Ease Out Cubic</option>
+                                    <option value="easeInOutCubic">Ease In Out Cubic</option>
+                                    <option value="easeInQuart">Ease In Quart</option>
+                                    <option value="easeOutQuart">Ease Out Quart</option>
+                                    <option value="easeInOutQuart">Ease In Out Quart</option>
+                                    <option value="easeInQuint">Ease In Quint</option>
+                                    <option value="easeOutQuint">Ease Out Quint</option>
+                                    <option value="easeInOutQuint">Ease In Out Quint</option>
+                                    <option value="easeInSine">Ease In Sine</option>
+                                    <option value="easeOutSine">Ease Out Sine</option>
+                                    <option value="easeInOutSine">Ease In Out Sine</option>
+                                    <option value="easeInExpo">Ease In Expo</option>
+                                    <option value="easeOutExpo">Ease Out Expo</option>
+                                    <option value="easeInOutExpo">Ease In Out Expo</option>
+                                    <option value="easeInCirc">Ease In Circ</option>
+                                    <option value="easeOutCirc">Ease Out Circ</option>
+                                    <option value="easeInOutCirc">Ease In Out Circ</option>
+                                    <option value="easeInBack">Ease In Back</option>
+                                    <option value="easeOutBack">Ease Out Back</option>
+                                    <option value="easeInOutBack">Ease In Out Back</option>
+                                    <option value="easeInElastic">Ease In Elastic</option>
+                                    <option value="easeOutElastic">Ease Out Elastic</option>
+                                    <option value="easeInOutElastic">Ease In Out Elastic</option>
+                                    <option value="easeInBounce">Ease In Bounce</option>
+                                    <option value="easeOutBounce">Ease Out Bounce</option>
+                                    <option value="easeInOutBounce">Ease In Out Bounce</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <div class="section-header" data-section="stagger">
+                            <h3>
+                                <i class="fas fa-layer-group"></i>
+                                Stagger
+                            </h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="section-content" id="stagger">
+                            <div class="control-group">
+                                <label>Stagger Value</label>
+                                <div class="input-group">
+                                    <input type="range" id="staggerValue" min="0" max="1000" value="0" class="slider">
+                                    <input type="number" class="number-input" value="0" data-target="staggerValue">
+                                    <span class="unit">ms</span>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label>From</label>
+                                <select id="staggerFrom" class="select-input">
+                                    <option value="first">First</option>
+                                    <option value="last">Last</option>
+                                    <option value="center">Center</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <div class="section-header" data-section="presets">
+                            <h3>
+                                <i class="fas fa-bookmark"></i>
+                                Presets
+                            </h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="section-content" id="presets">
+                            <div class="control-group">
+                                <label>Presets Predefinidos</label>
+                                <select id="presetSelect" class="select-input">
+                                    <option value="">Selecione um preset...</option>
+                                    <option value="fadeIn">Fade In</option>
+                                    <option value="fadeOut">Fade Out</option>
+                                    <option value="slideInLeft">Slide In Left</option>
+                                    <option value="slideInRight">Slide In Right</option>
+                                    <option value="slideInUp">Slide In Up</option>
+                                    <option value="slideInDown">Slide In Down</option>
+                                    <option value="bounceIn">Bounce In</option>
+                                    <option value="bounceOut">Bounce Out</option>
+                                    <option value="flipInX">Flip In X</option>
+                                    <option value="flipInY">Flip In Y</option>
+                                    <option value="zoomIn">Zoom In</option>
+                                    <option value="zoomOut">Zoom Out</option>
+                                    <option value="pulse">Pulse</option>
+                                    <option value="shake">Shake</option>
+                                    <option value="tada">Tada</option>
+                                    <option value="wobble">Wobble</option>
+                                    <option value="swing">Swing</option>
+                                    <option value="jackInTheBox">Jack In The Box</option>
+                                    <option value="lightSpeedIn">Light Speed In</option>
+                                    <option value="lightSpeedOut">Light Speed Out</option>
+                                    <option value="rollIn">Roll In</option>
+                                    <option value="rollOut">Roll Out</option>
+                                </select>
+                            </div>
+                            <div class="preset-actions">
+                                <button class="btn btn-primary" id="savePresetBtn">
+                                    <i class="fas fa-save"></i>
+                                    Salvar Preset
+                                </button>
+                                <button class="btn btn-secondary" id="loadPresetBtn">
+                                    <i class="fas fa-folder-open"></i>
+                                    Carregar Preset
+                                </button>
+                                <button class="btn btn-secondary" id="exportPresetBtn">
+                                    <i class="fas fa-file-export"></i>
+                                    Exportar
+                                </button>
+                                <button class="btn btn-secondary" id="importPresetBtn">
+                                    <i class="fas fa-file-import"></i>
+                                    Importar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <button class="btn btn-primary btn-large" id="animateBtn">
+                        <i class="fas fa-play"></i>
+                        Animar
+                    </button>
+                </div>
+            </aside>
+
+            <div class="content-area">
+                <div class="preview-section">
+                    <div class="preview-header">
+                        <h2>Preview</h2>
+                        <div class="preview-controls">
+                            <button class="btn btn-icon" id="playBtn" title="Play">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="btn btn-icon" id="pauseBtn" title="Pause">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                            <button class="btn btn-icon" id="resetPreviewBtn" title="Reset">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                            <button class="btn btn-icon" id="fullscreenPreviewBtn" title="Fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="preview-container" id="previewContainer">
+                        <div class="preview-element" id="previewElement">
+                            <div class="animated-box" id="animatedBox">
+                                AnimeScripts
+                            </div>
+                        </div>
+                    </div>
+                    <div class="element-selector">
+                        <label>Elemento:</label>
+                        <select id="elementType" class="select-input">
+                            <option value="box">Box</option>
+                            <option value="circle">Circle</option>
+                            <option value="text">Text</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <div class="code-header">
+                        <h2>Código Gerado</h2>
+                        <div class="code-actions">
+                            <button class="btn btn-secondary" id="copyCodeBtn">
+                                <i class="fas fa-copy"></i>
+                                Copiar Código
+                            </button>
+                            <button class="btn btn-icon" id="toggleCodeBtn" title="Mostrar/Ocultar">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-container" id="codeContainer">
+                        <pre><code id="generatedCode" class="language-javascript">anime({
+  targets: '.animated-box',
+  duration: 1000,
+  easing: 'easeInOutQuad'
+});</code></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="savePresetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Salvar Preset</h3>
+                <button class="modal-close" id="closeSaveModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="control-group">
+                    <label>Nome do Preset</label>
+                    <input type="text" id="presetName" class="text-input" placeholder="Digite o nome do preset...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSaveBtn">Cancelar</button>
+                <button class="btn btn-primary" id="confirmSaveBtn">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
